@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="https://use.typekit.net/ait0aox.css">
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./pages.css">
+  <script defer src="./morphology.js"></script>
+  <script defer src="./registration.js"></script>
 </head>
 <body class="subpage">
   <header class="topbar" data-shown="true">
@@ -21,115 +23,75 @@
         <a class="nav-page" href="./news.html">News</a>
         <a class="nav-page" href="./merch.html">Merch</a>
       </nav>
-      <a class="action-button topbar-action" href="./index.html#pre-registration">Pre-register</a>
+      <a class="action-button topbar-action" href="./index.html#pre-registration" data-open-registration>Pre-register</a>
     </div>
   </header>
 
   <main class="shell">
-    <div class="page-head">
-      <div>
-        <h1>Geneva 2027</h1>
-        <p>July 9–11, 2027 · Geneva, Switzerland</p>
-      </div>
-      <p class="page-lede">An international symposium on the science, culture and future of the French fry, conducted through research and global exchange.</p>
-    </div>
+    <h1 class="page-title">Geneva 2027</h1>
+    <p class="page-sub">July 9–11, 2027 · CICG and Place des Nations, Geneva</p>
     <nav class="page-index" aria-label="On this page">
       <a href="#programme">Programme</a>
-      <a href="#guests">Featured guests</a>
       <a href="#venues">Venues</a>
-      <a href="#tasting">Tasting directory</a>
-      <a href="#visit">Before your visit</a>
+      <a href="#tasting">Tasting</a>
+      <a href="#visit">Visiting</a>
     </nav>
 
-    <!-- Programme: A = CICG (indoor), B = Place des Nations (outdoor tasting). -->
+    <!-- A = CICG (indoor), B = Place des Nations (outdoor tasting). -->
     <section class="block" id="programme" aria-labelledby="programme-title">
       <h2 id="programme-title">Programme</h2>
       <div class="days">
         <div class="day">
-          <h3>Friday, July 9</h3>
-          <span class="label">Day 01</span>
-          <ul class="sessions">
-            <li><span>Opening ceremony<small>Guy Parmelin</small></span><span class="venue-tag" aria-label="Venue A, CICG">A</span></li>
-            <li><span>Invited guest lectures</span><span class="venue-tag" aria-label="Venue A, CICG">A</span></li>
-            <li><span>Evening performance<small>aespa</small></span><span class="venue-tag" aria-label="Venue B, Place des Nations">B</span></li>
+          <h3 class="label">09 Jul / Fri</h3>
+          <ul>
+            <li>Opening ceremony<small><b>A</b> CICG · Guy Parmelin</small></li>
+            <li>Invited guest lectures<small><b>A</b> CICG · Gwyneth Paltrow, Eddy Van Belle</small></li>
+            <li>Evening performance<small><b>B</b> Place des Nations · aespa</small></li>
           </ul>
         </div>
         <div class="day">
-          <h3>Saturday, July 10</h3>
-          <span class="label">Day 02</span>
-          <ul class="sessions">
-            <li><span>Debate: thickness, shape &amp; frying time</span><span class="venue-tag" aria-label="Venue A, CICG">A</span></li>
-            <li><span>International potato &amp; fry showcase</span><span class="venue-tag" aria-label="Venue B, Place des Nations">B</span></li>
+          <h3 class="label">10 Jul / Sat</h3>
+          <ul>
+            <li>Debate: thickness, shape &amp; frying time<small><b>A</b> CICG</small></li>
+            <li>International potato &amp; fry showcase<small><b>B</b> Place des Nations</small></li>
           </ul>
         </div>
         <div class="day">
-          <h3>Sunday, July 11</h3>
-          <span class="label">Day 03</span>
-          <ul class="sessions">
-            <li><span>Tasting vote results &amp; awards<small>Judges: Sergio Herman, Sung Anh</small></span><span class="venue-tag" aria-label="Venue B, Place des Nations">B</span></li>
-            <li><span>Closing ceremony<small>Guy Parmelin</small></span><span class="venue-tag" aria-label="Venue A, CICG">A</span></li>
+          <h3 class="label">11 Jul / Sun</h3>
+          <ul>
+            <li>Tasting vote results &amp; awards<small><b>B</b> Place des Nations · Judges: Sergio Herman, Sung Anh</small></li>
+            <li>Closing ceremony<small><b>A</b> CICG · Guy Parmelin</small></li>
           </ul>
         </div>
         <div class="day">
-          <h3>All three days</h3>
-          <span class="label">July 9–11</span>
-          <ul class="sessions">
-            <li><span>International tasting booths<small>18 booths, three regions</small></span><span class="venue-tag" aria-label="Venue B, Place des Nations">B</span></li>
+          <h3 class="label">All three days</h3>
+          <ul>
+            <li>International tasting booths<small><b>B</b> Place des Nations</small></li>
           </ul>
         </div>
       </div>
-      <p class="block-note">A · CICG, indoor venue &nbsp;·&nbsp; B · Place des Nations, outdoor tasting. Times and venue assignments are subject to change.</p>
+      <p class="note">Times and venues are subject to change.</p>
     </section>
-
-    <div class="pair pairs">
-      <section class="block" id="guests" aria-labelledby="guests-title">
-        <h2 id="guests-title">Featured guests</h2>
-        <dl class="rows">
-          <div><dt>Guy Parmelin</dt><dd>Ceremonies</dd></div>
-          <div><dt>Gwyneth Paltrow</dt><dd>Invited lecture</dd></div>
-          <div><dt>Eddy Van Belle</dt><dd>Invited lecture</dd></div>
-          <div><dt>Sergio Herman</dt><dd>Lecture · judge</dd></div>
-          <div><dt>Sung Anh</dt><dd>Lecture · judge</dd></div>
-          <div><dt>aespa</dt><dd>Special performance</dd></div>
-        </dl>
-      </section>
-      <section class="block" aria-labelledby="two-venues-title">
-        <h2 id="two-venues-title">Two venues</h2>
-        <dl class="rows">
-          <div><dt>A · CICG</dt><dd>Academic sessions &amp; lectures</dd></div>
-          <div><dt>B · Place des Nations</dt><dd>Tasting &amp; food zone</dd></div>
-        </dl>
-      </section>
-    </div>
 
     <!-- Maps are cut from the official leaflet. -->
     <section class="block" id="venues" aria-labelledby="venues-title">
       <h2 id="venues-title">Venues</h2>
       <div class="maps">
         <figure class="map">
-          <figcaption>
-            <h3>Venue overview</h3>
-            <p>CICG and Place des Nations, Geneva</p>
-          </figcaption>
+          <figcaption>Overview</figcaption>
           <img src="./assets/geneva/venue-overview.svg" width="250" height="442" alt="Map of the two venues: A, CICG, in the south-west, and B, the outdoor tasting area by the Palais des Nations, to the north.">
-          <ol class="map-key">
-            <li><b>A</b><span>CICG · Indoor venue</span></li>
-            <li><b>B</b><span>Place des Nations · Outdoor tasting</span></li>
-          </ol>
+          <ul class="map-key">
+            <li><b>A</b>CICG · academic sessions &amp; lectures</li>
+            <li><b>B</b>Place des Nations · tasting &amp; food zone</li>
+          </ul>
         </figure>
         <div class="map-stack">
           <figure class="map">
-            <figcaption>
-              <h3>A · CICG, indoor</h3>
-              <p>Centre International de Conférences Genève · Rue de Varembé 17</p>
-            </figcaption>
+            <figcaption>A · CICG</figcaption>
             <img src="./assets/geneva/cicg-indoor.svg" width="250" height="214" alt="Floor plan of CICG: Salle 1, Salle 2 and Salle 3, the welcome desk, café, first aid, cloakroom, media and press room and speaker ready room.">
           </figure>
           <figure class="map">
-            <figcaption>
-              <h3>B · Place des Nations</h3>
-              <p>Tasting booths by region</p>
-            </figcaption>
+            <figcaption>B · Place des Nations</figcaption>
             <div class="plan" role="img" aria-label="Booth plan: Europe booths 01 to 06 along the top between Info and Voting; Americas booths 07 to 12 on the left; Asia and beyond booths 13 to 18 on the right.">
               <span class="zone" style="grid-area: 1 / 1 / 2 / 4">Info</span>
               <span class="booth eu" style="grid-area: 1 / 4">01</span>
@@ -162,7 +124,7 @@
     </section>
 
     <section class="block" id="tasting" aria-labelledby="tasting-title">
-      <h2 id="tasting-title">Tasting directory</h2>
+      <h2 id="tasting-title">Tasting</h2>
       <ol class="directory">
         <li><span class="booth eu">01</span><span><b>Belgium</b>Frites &amp; mayonnaise</span></li>
         <li><span class="booth eu">02</span><span><b>France</b>Pommes frites</span></li>
@@ -183,26 +145,17 @@
         <li><span class="booth as">17</span><span><b>Australia</b>Chips with chicken salt</span></li>
         <li><span class="booth as">18</span><span><b>South Africa</b>Slap chips</span></li>
       </ol>
-      <p class="block-note">All booths open July 9–11.</p>
+      <p class="note">All booths open July 9–11. Vote for your favourite fry on site.</p>
     </section>
 
-    <div class="pair pairs" id="visit">
-      <section class="block" aria-labelledby="before-title">
-        <h2 id="before-title">Before your visit</h2>
-        <ul class="plain">
-          <li>Check ingredients and allergens.</li>
-          <li>Follow venue and booth instructions.</li>
-          <li>Vote for your favourite fry on site.</li>
-        </ul>
-      </section>
-      <section class="block" aria-labelledby="attend-title">
-        <h2 id="attend-title">Who should attend</h2>
-        <ul class="plain">
-          <li>Fry enthusiasts from around the world.</li>
-          <li>Merchandise for those who eat fries at least three times a week.</li>
-        </ul>
-      </section>
-    </div>
+    <section class="block" id="visit" aria-labelledby="visit-title">
+      <h2 id="visit-title">Visiting</h2>
+      <ul class="list">
+        <li>Check ingredients and allergens.</li>
+        <li>Follow venue and booth instructions.</li>
+        <li>Fry enthusiasts from around the world are welcome.</li>
+      </ul>
+    </section>
   </main>
 
   <footer class="footer">

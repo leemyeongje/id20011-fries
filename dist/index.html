@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./site.css">
   <script defer src="./morphology.js"></script>
   <script defer src="./site.js"></script>
+  <script defer src="./registration.js"></script>
 </head>
 <body>
   <!-- Top bar: hidden over the landing plate, slides in once the plate is scrolled away. -->
@@ -112,28 +113,5 @@
     </div>
   </footer>
 
-  <dialog class="registration" id="registration" aria-labelledby="registration-title">
-    <header class="dialog-header">
-      <p class="label">FRIES 2027</p>
-      <form method="dialog"><button class="close-button" type="submit" aria-label="Close pre-registration">×</button></form>
-    </header>
-    <h2 id="registration-title">Pre-registration</h2>
-    <p>July 9–11, 2027 · CICG, Geneva</p>
-    <p class="registration-note">Preview form. Your entry is saved only on this device.</p>
-    <form class="registration-form" id="registration-form" method="dialog">
-      <label for="attendee-name">Full name</label>
-      <input id="attendee-name" name="name" autocomplete="name" maxlength="140" required>
-      <label for="attendee-email">Email address</label>
-      <input id="attendee-email" name="email" type="email" autocomplete="email" maxlength="254" required>
-      <button class="action-button" type="submit">Save on this device</button>
-    </form>
-    <div class="assigned" id="assigned" hidden>
-      <p class="label">Registration number</p>
-      <p class="assigned-number" id="assigned-number"></p>
-      <div class="assigned-stage" aria-hidden="true"><svg id="assigned-svg"><path id="assigned-fry"/></svg></div>
-      <p class="assigned-code" id="assigned-code"></p>
-      <p class="registration-status" id="registration-status" role="status"></p>
-    </div>
-  </dialog>
 </body>
 </html>

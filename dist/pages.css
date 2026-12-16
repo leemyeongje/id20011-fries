@@ -1,4 +1,5 @@
-/* SUBPAGES (Geneva 2027, News): same paper, ink and rules as the landing page.
+/* SUBPAGES (Geneva 2027, News): as plain as Merch. A small title, plain text links, content on the
+   paper ground. No rules or frames, except where a drawing needs an outline (the booth plan).
    Booth numbers carry the leaflet's region coding: Europe = Burbank, Americas = Bintje,
    Asia & beyond = Huayro (white text). Region is the encoded variable, as roles are on badges. */
 
@@ -9,25 +10,11 @@ a.action-button { display: inline-flex; align-items: center; text-decoration: no
 
 .subpage main { padding-top: calc(var(--bar) + clamp(2rem, 5vw, 4rem)); padding-bottom: clamp(3rem, 6vw, 5rem); }
 
-.page-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem clamp(2rem, 6vw, 7rem);
-  align-items: end;
-  padding-bottom: clamp(1rem, 2vw, 1.5rem);
-  border-bottom: 1px solid var(--ink);
-}
-.page-head h1 {
-  font-size: clamp(2.75rem, 6.4vw, 6.5rem);
-  font-weight: 700;
-  line-height: .96;
-  letter-spacing: -.05em;
-}
-.page-head h1 + p { margin-top: .75rem; font-size: clamp(1rem, 1.3vw, 1.25rem); font-weight: 500; }
-.page-lede { max-width: 40ch; font-size: 1.125rem; }
+.page-title { font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+.page-sub { margin-top: .5rem; color: var(--muted); }
 
 /* In-page index: plain text links, like the merch categories. */
-.page-index { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: clamp(.5rem, 1vw, .75rem); }
+.page-index { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: clamp(1rem, 2vw, 1.5rem); }
 .page-index a {
   display: inline-flex;
   align-items: center;
@@ -39,84 +26,51 @@ a.action-button { display: inline-flex; align-items: center; text-decoration: no
 }
 .page-index a:hover { color: var(--ink); }
 
-.block { margin-top: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: calc(var(--bar) + 1.5rem); }
-.block > h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -.045em;
-}
-.block-note { margin-top: 1rem; font-size: .875rem; color: var(--muted); }
+.block { margin-top: clamp(3rem, 6vw, 5rem); scroll-margin-top: calc(var(--bar) + 1.5rem); }
+.block > h2 { font-size: 1.3rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.note { margin-top: 1rem; font-size: .875rem; color: var(--muted); }
 
 /* ── Programme ───────────────────────────────────────── */
 .days {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2rem);
-  margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  gap: 2rem clamp(1rem, 2.5vw, 2rem);
+  margin-top: 1rem;
 }
-.day { padding-top: .9rem; border-top: 1px solid var(--ink); }
-.day h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
-.day h3 + .label { display: block; margin-top: .2rem; color: var(--muted); }
-.sessions { margin: .9rem 0 0; padding: 0; list-style: none; }
-.sessions li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1.5rem;
-  gap: 1rem;
-  padding-block: .55rem;
-  border-bottom: 1px solid var(--rule);
-}
-.sessions li small { display: block; color: var(--muted); font-size: .875rem; }
-.venue-tag { justify-self: end; font-weight: 700; }
+.day h3 { font-size: .8125rem; }
+.day ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.day li { padding-block: .3rem; }
+.day small { display: block; font-size: .875rem; color: var(--muted); }
+.day small b { color: var(--ink); font-weight: 700; }
 
-/* ── Two columns of short facts ─────────────────────── */
-.pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 6vw, 7rem);
-}
-.pair .block { margin-top: 0; }
-.pairs { margin-top: clamp(3.5rem, 7vw, 6rem); }
-.rows { margin-top: clamp(1.25rem, 2.4vw, 2rem); border-top: 1px solid var(--ink); }
-.rows > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-  padding-block: .75rem;
-  border-bottom: 1px solid var(--rule);
-}
-.rows dt { font-weight: 600; }
-.rows dd { color: var(--muted); text-align: right; }
-.plain { margin: clamp(1.25rem, 2.4vw, 2rem) 0 0; padding: .9rem 0 0; border-top: 1px solid var(--ink); list-style: none; }
-.plain li + li { margin-top: .45rem; }
+/* ── Plain lists ─────────────────────────────────────── */
+.list { margin: 1rem 0 0; padding: 0; list-style: none; }
+.list li { padding-block: .2rem; }
+.list span { color: var(--muted); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); }
 
 /* ── Maps ────────────────────────────────────────────── */
 .maps {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(2rem, 4vw, 4rem);
-  margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  margin-top: 1rem;
   align-items: start;
 }
-.map { padding-top: .9rem; border-top: 1px solid var(--ink); }
-.map img { display: block; width: 100%; height: auto; margin-top: 1rem; }
-.map figcaption h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
-.map figcaption p { margin-top: .25rem; color: var(--muted); }
-.map-key { margin: 1rem 0 0; padding: 0; list-style: none; }
-.map-key li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); padding-block: .3rem; }
-.map-key b { font-weight: 700; }
-.map + .map { margin-top: 0; }
 .map-stack { display: grid; gap: clamp(2rem, 4vw, 3rem); }
-.map-stack .map img[src*="indoor"] { max-width: 34rem; }
+.map figcaption { font-size: .875rem; font-weight: 600; }
+.map img { display: block; width: 100%; height: auto; margin-top: .75rem; }
+.map img[src*="indoor"] { max-width: 34rem; }
+.map-key { margin: .75rem 0 0; padding: 0; list-style: none; font-size: .875rem; }
+.map-key b { display: inline-block; width: 1.25rem; }
 
 /* ── Booth plan (Place des Nations) ─────────────────── */
 .plan {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   grid-template-rows: repeat(6, auto);
   gap: .35rem;
-  margin-top: 1rem;
+  margin-top: .75rem;
   padding: .75rem;
   border: 1px solid var(--ink);
   font-size: .8125rem;
@@ -147,19 +101,11 @@ a.action-button { display: inline-flex; align-items: center; text-decoration: no
 .as { background: var(--huayro); color: #fff; }
 
 /* ── Tasting directory ──────────────────────────────── */
-.tasting {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(2rem, 4vw, 4rem);
-  margin-top: clamp(1.25rem, 2.4vw, 2rem);
-  align-items: start;
-}
 .directory {
-  margin: clamp(1.25rem, 2.4vw, 2rem) 0 0;
-  padding: .9rem 0 0;
-  border-top: 1px solid var(--ink);
+  margin: 1rem 0 0;
+  padding: 0;
   list-style: none;
-  columns: 2;
+  columns: 3;
   column-gap: clamp(1rem, 2.5vw, 2rem);
 }
 .directory li {
@@ -167,41 +113,32 @@ a.action-button { display: inline-flex; align-items: center; text-decoration: no
   grid-template-columns: 2.1rem minmax(0, 1fr);
   gap: .75rem;
   align-items: start;
-  padding-block: .4rem;
+  padding-block: .35rem;
   break-inside: avoid;
 }
-.directory b { display: block; font-weight: 600; line-height: 1.2; color: var(--ink); }
 .directory span:not(.booth) { color: var(--muted); }
+.directory b { display: block; font-weight: 600; line-height: 1.2; color: var(--ink); }
 
 /* ── News ────────────────────────────────────────────── */
-.news { margin: clamp(1.25rem, 2.4vw, 2rem) 0 0; padding: 0; list-style: none; }
-.news li {
-  display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
-  gap: 1rem clamp(1.5rem, 4vw, 4rem);
-  padding-block: clamp(1.25rem, 2.4vw, 2rem);
-  border-top: 1px solid var(--ink);
-}
-.news li:last-child { border-bottom: 1px solid var(--ink); }
-.news time { padding-top: .35rem; }
-.news h2 { font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -.02em; }
-.news p { max-width: 60ch; margin-top: .5rem; }
+.news { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; padding: 0; list-style: none; max-width: 44rem; }
+.news li + li { margin-top: clamp(2rem, 4vw, 3rem); }
+.news .when { font-size: .875rem; color: var(--muted); }
+.news h2 { margin-top: .25rem; font-size: 1.3rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.news p { margin-top: .4rem; }
 .news a { font-weight: 600; text-underline-offset: .3em; }
 .news .pending h2, .news .pending p { color: var(--muted); }
 
 /* ── Narrow screens ──────────────────────────────────── */
 @media (max-width: 64rem) {
   .days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .directory { columns: 2; }
 }
 @media (max-width: 56rem) {
-  .page-head, .pair, .maps, .tasting { grid-template-columns: 1fr; }
-  .pair { gap: clamp(3.5rem, 7vw, 6rem); }
+  .pair, .maps { grid-template-columns: 1fr; }
 }
 @media (max-width: 40rem) {
   .days { grid-template-columns: 1fr; }
   .directory { columns: 1; }
-  .news li { grid-template-columns: 1fr; gap: .35rem; }
   .plan { padding-inline: .4rem; gap: .25rem; font-size: .6875rem; }
-  .plan .court { margin-bottom: calc(-.75rem - 1px); }
   .booth { min-width: 0; font-size: .6875rem; }
 }

@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="https://use.typekit.net/ait0aox.css">
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./pages.css">
+  <script defer src="./morphology.js"></script>
+  <script defer src="./registration.js"></script>
 </head>
 <body class="subpage">
   <header class="topbar" data-shown="true">
@@ -21,48 +23,34 @@
         <a class="nav-page" href="./news.html" aria-current="page">News</a>
         <a class="nav-page" href="./merch.html">Merch</a>
       </nav>
-      <a class="action-button topbar-action" href="./index.html#pre-registration">Pre-register</a>
+      <a class="action-button topbar-action" href="./index.html#pre-registration" data-open-registration>Pre-register</a>
     </div>
   </header>
 
   <!-- PLACEHOLDER: entries below are stand-ins until real announcements are written. -->
   <main class="shell">
-    <div class="page-head">
-      <div>
-        <h1>News</h1>
-        <p>Announcements from the organising committee</p>
-      </div>
-      <p class="page-lede">Notices are issued in numbered announcements. Each supersedes the last where they differ.</p>
-    </div>
+    <h1 class="page-title">News</h1>
 
     <ol class="news">
       <li class="pending">
-        <span class="label">Forthcoming</span>
-        <div>
-          <h2>Second announcement: full registration and fees</h2>
-          <p>Registration categories, fees and the speaker call will be published here.</p>
-        </div>
+        <span class="when">Forthcoming</span>
+        <h2>Second announcement: full registration and fees</h2>
+        <p>Registration categories, fees and the speaker call will be published here.</p>
       </li>
       <li>
-        <time class="label" datetime="2026-12">December 2026</time>
-        <div>
-          <h2>Programme and tasting directory published</h2>
-          <p>The three-day programme, featured guests and the 18 national tasting booths are now listed. <a href="./geneva.html">Geneva 2027</a></p>
-        </div>
+        <time class="when" datetime="2026-12">December 2026</time>
+        <h2>Programme and tasting directory published</h2>
+        <p>Three days, six guests and 18 national tasting booths. <a href="./geneva.html">Geneva 2027</a></p>
       </li>
       <li>
-        <time class="label" datetime="2026-12">December 2026</time>
-        <div>
-          <h2>Venues confirmed: CICG and Place des Nations</h2>
-          <p>Academic sessions and lectures take place at CICG. Tasting and the food zone are outdoors at Place des Nations. <a href="./geneva.html#venues">Venue maps</a></p>
-        </div>
+        <time class="when" datetime="2026-12">December 2026</time>
+        <h2>Venues confirmed: CICG and Place des Nations</h2>
+        <p>Sessions and lectures at CICG; tasting outdoors at Place des Nations. <a href="./geneva.html#venues">Venue maps</a></p>
       </li>
       <li>
-        <time class="label" datetime="2026-12">December 2026</time>
-        <div>
-          <h2>First announcement: pre-registration open</h2>
-          <p>Delegates may reserve a registration number. No fee is charged at this stage. <a href="./index.html#pre-registration">Pre-register</a></p>
-        </div>
+        <time class="when" datetime="2026-12">December 2026</time>
+        <h2>First announcement: pre-registration open</h2>
+        <p>Reserve a registration number. No fee is charged at this stage. <a href="./index.html#pre-registration" data-open-registration>Pre-register</a></p>
       </li>
     </ol>
   </main>

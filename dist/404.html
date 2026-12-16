@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF9F6">
   <meta name="robots" content="noindex">
-  <title>404 Specimen not on file — FRIES 2027</title>
+  <title>404 Specimen not found — FRIES 2027</title>
   <!-- Served for any unknown address, at any depth, so paths resolve from the site root:
        /<repo>/ on a GitHub Pages project site, / anywhere else. -->
   <script>document.write('<base href="' + (location.hostname.endsWith(".github.io") ? "/" + location.pathname.split("/")[1] + "/" : "/") + '">');</script>
@@ -16,11 +16,14 @@
     /* 404: the specimen tray from the grid study, with one slot left empty.
        Every fry is at one shared scale; pointing at one replaces it with a seed not yet shown. */
     .lost main { padding-bottom: 0; }
-    .lost .page-head h1 { max-width: 12ch; }
-    .lost-record { display: grid; gap: .35rem; justify-items: start; }
-    .lost-record p { max-width: 40ch; font-size: 1.125rem; }
-    .lost-path { font-weight: 600; overflow-wrap: anywhere; }
-    .lost-record a { margin-top: .75rem; }
+    .lost-head { padding-bottom: clamp(1rem, 2vw, 1.5rem); border-bottom: 1px solid var(--ink); }
+    .lost-head h1 {
+      margin-top: .5rem;
+      font-size: clamp(2.75rem, 6.4vw, 6.5rem);
+      font-weight: 700;
+      line-height: .96;
+      letter-spacing: -.05em;
+    }
 
     .tray {
       display: grid;
@@ -65,20 +68,14 @@
         <a class="nav-page" href="./news.html">News</a>
         <a class="nav-page" href="./merch.html">Merch</a>
       </nav>
-      <a class="action-button topbar-action" href="./#pre-registration">Pre-register</a>
+      <a class="action-button topbar-action" href="./#pre-registration" data-open-registration>Pre-register</a>
     </div>
   </header>
 
   <main class="shell">
-    <div class="page-head">
-      <div>
-        <p class="label">Error 404</p>
-        <h1>Specimen not on file.</h1>
-      </div>
-      <div class="lost-record">
-        <p>No page is catalogued at <span class="lost-path" id="lost-path">this address</span>. The specimens below are. Point at one to replace it.</p>
-        <a class="action-button" href="./">Return to the index</a>
-      </div>
+    <div class="lost-head">
+      <p class="label">Error 404</p>
+      <h1>Specimen not found.</h1>
     </div>
 
     <div class="tray" id="tray" aria-hidden="true"></div>
@@ -96,14 +93,10 @@
   </footer>
 
   <script src="./morphology.js"></script>
+  <script src="./registration.js"></script>
   <script>
   (() => {
     const byId = id => document.getElementById(id);
-    // Show the address relative to the site root (drops the /<repo> prefix on GitHub Pages).
-    const root = new URL(document.baseURI).pathname;
-    const path = "/" + (location.pathname.startsWith(root) ? location.pathname.slice(root.length) : location.pathname.slice(1)) + location.search;
-    if (path !== "/404.html") byId("lost-path").textContent = path;
-
     /* Same uniform scale as the grid study: the largest bounds over seeds 1–99999, plus margin. */
     const maxW = 110.5 * 1.04;
     const maxH = 35.4 * 1.15;
@@ -144,7 +137,7 @@
       tray.style.setProperty("--cols", cols);
       tray.style.setProperty("--gap", `${gap}px`);
       tray.innerHTML = Array.from({ length: cols * rows }, (_, i) => i === missing
-        ? `<div class="slot"><b>404</b><span>FRIES-27-00404<br>Not on file</span></div>`
+        ? `<div class="slot"><b>404</b><span>FRIES-27-00404<br>Not found</span></div>`
         : `<svg viewBox="${viewBox}" data-cell><path d="${shape(freshSeed())}"/></svg>`).join("");
       byId("tray-count").textContent = `${cols * rows - 1} of ${cols * rows} specimens on file`;
     }
