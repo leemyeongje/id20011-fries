@@ -99,8 +99,10 @@
   <script>
   (() => {
     const byId = id => document.getElementById(id);
-    const path = location.pathname + location.search;
-    if (path && path !== "/404.html") byId("lost-path").textContent = path;
+    // Show the address relative to the site root (drops the /<repo> prefix on GitHub Pages).
+    const root = new URL(document.baseURI).pathname;
+    const path = "/" + (location.pathname.startsWith(root) ? location.pathname.slice(root.length) : location.pathname.slice(1)) + location.search;
+    if (path !== "/404.html") byId("lost-path").textContent = path;
 
     /* Same uniform scale as the grid study: the largest bounds over seeds 1–99999, plus margin. */
     const maxW = 110.5 * 1.04;
