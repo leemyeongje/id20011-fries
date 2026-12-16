@@ -27,18 +27,9 @@ a.action-button { display: inline-flex; align-items: center; text-decoration: no
 .products h2 { margin-top: .5rem; font-size: .875rem; font-weight: 500; line-height: 1.3; }
 .products p { font-size: .875rem; color: var(--muted); }
 
-.looks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2vw, 1.5rem);
-  margin-top: clamp(4rem, 8vw, 7rem);
-}
-.looks img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-.looks .look-still-life { grid-column: 1 / -1; }
 
 @media (max-width: 40rem) {
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .looks { grid-template-columns: 1fr; }
 }
 
 /* Categories: plain text links; the current one is ink, the rest muted. */

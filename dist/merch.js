@@ -2,8 +2,6 @@
 (() => {
   const links = [...document.querySelectorAll(".cats a")];
   const items = [...document.querySelectorAll(".products li")];
-  const looks = document.querySelector(".looks");
-  const stillLife = looks.querySelector(".look-still-life");
   const categories = new Set(links.map(link => link.hash.slice(1)));
 
   function apply() {
@@ -15,8 +13,6 @@
       else link.removeAttribute("aria-current");
     }
     for (const item of items) item.hidden = category !== "all" && item.dataset.cat !== category;
-    looks.hidden = category !== "all" && category !== "apparel";
-    stillLife.hidden = category !== "all";
   }
 
   window.addEventListener("hashchange", apply);
