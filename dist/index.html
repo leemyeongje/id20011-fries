@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="description" content="FRIES 2027, the French Fry Research &amp; International Exchange Symposium. July 9–11, 2027 at CICG, Geneva, Switzerland. Pre-registration is open.">
+  <title>FRIES 2027 — French Fry Research &amp; International Exchange Symposium</title>
+  <link rel="stylesheet" href="https://use.typekit.net/ait0aox.css">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./morphology.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+  <!-- Top bar: hidden over the landing plate, slides in once the plate is scrolled away. -->
+  <header class="topbar" id="topbar" data-shown="false">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="FRIES 2027, back to top">
+        <img src="./assets/fries-wordmark.png" width="1259" height="542" alt="">
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-page" href="./geneva.html">Geneva 2027</a>
+        <a class="nav-page" href="./news.html">News</a>
+        <a class="nav-page" href="./merch.html">Merch</a>
+      </nav>
+      <button class="action-button topbar-action" type="button" data-open-registration>Pre-register</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Landing: one specimen plate, full screen. 50 specimens at one uniform scale, cut every 130 ms. -->
+    <section class="plate" id="top" aria-label="FRIES 2027, Standardized Fry Morphology Index">
+      <div class="shell plate-inner">
+        <div class="plate-head">
+          <h1 class="plate-mark">
+            <img src="./assets/fries-wordmark.png" width="1259" height="542" alt="FRIES">
+            <span class="visually-hidden">2027, French Fry Research &amp; International Exchange Symposium</span>
+          </h1>
+          <div class="plate-title">
+            <p>Standardized Fry Morphology Index</p>
+            <p class="muted">French Fry Research &amp; International Exchange Symposium</p>
+          </div>
+        </div>
+
+        <p class="plate-id" aria-hidden="true"><span id="plate-id">FRIES-27-00000</span> · <span id="plate-code">S-L1W1B1</span></p>
+
+        <div class="plate-stage" id="plate-stage" aria-hidden="true">
+          <svg id="plate-svg"><path id="plate-fry"/></svg>
+        </div>
+
+        <div class="plate-foot" aria-hidden="true">
+          <p class="plate-data" id="plate-data">Seed 0 · L 0.0 mm · W 0.0 mm · κ 0.0°</p>
+          <p class="plate-class" id="plate-class">Class S — Straight-cut</p>
+          <p class="plate-scale"><span class="scale-bar" id="scale-bar"><i></i><i></i><i></i><i></i><i></i></span>10 mm · all specimens at uniform scale</p>
+          <p class="plate-count" id="plate-count">Specimen 01 of 50 · FRIES SFMI v0.2</p>
+        </div>
+
+        <a class="plate-cue" href="#pre-registration">
+          <span>July 9–11, 2027 · CICG, Geneva</span>
+          <span>Pre-registration open ↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Pre-registration: Bintje band, Burnt Black text. -->
+    <section class="prereg" id="pre-registration" aria-labelledby="prereg-title">
+      <div class="shell prereg-grid">
+        <div class="prereg-copy">
+          <p class="label">First announcement</p>
+          <h2 id="prereg-title">Pre-register for FRIES 2027.</h2>
+          <p class="prereg-note">Delegates are invited to register for three days of research and exchange on the French fry. Pre-registration reserves a registration number. Full registration and fees follow in the second announcement.</p>
+          <button class="action-button" type="button" data-open-registration>Pre-register</button>
+        </div>
+
+        <dl class="facts" id="details">
+          <div><dt class="label">Date</dt><dd>July 9–11, 2027<span>Friday to Sunday · three days</span></dd></div>
+          <div><dt class="label">Venue</dt><dd>CICG, Geneva<span>Centre International de Conférences Genève · Rue de Varembé 17, Switzerland</span></dd></div>
+          <div><dt class="label">Pre-registration</dt><dd>Open<span>No fee is charged at this stage</span></dd></div>
+          <div><dt class="label">Categories</dt><dd>Delegate · Speaker · Organiser<span>Speakers are confirmed by the programme committee</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="procedure" id="procedure" aria-labelledby="procedure-title">
+      <div class="shell">
+        <h2 id="procedure-title">Procedure</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-no">01</span>
+            <h3>Submit your name and email address.</h3>
+            <p>One entry per person. The form takes under a minute.</p>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <h3>Receive a registration number.</h3>
+            <p>Numbers take the form FRIES27-00000 and are issued once.</p>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <h3>Your number is your specimen.</h3>
+            <p>The last five digits seed the fry printed on your badge. One number, one fry. It is not reissued.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <img src="./assets/fries-wordmark.png" width="1259" height="542" alt="FRIES">
+      <p>French Fry Research &amp; International Exchange Symposium<br>July 9–11, 2027 · CICG, Geneva</p>
+    </div>
+  </footer>
+
+  <dialog class="registration" id="registration" aria-labelledby="registration-title">
+    <header class="dialog-header">
+      <p class="label">FRIES 2027</p>
+      <form method="dialog"><button class="close-button" type="submit" aria-label="Close pre-registration">×</button></form>
+    </header>
+    <h2 id="registration-title">Pre-registration</h2>
+    <p>July 9–11, 2027 · CICG, Geneva</p>
+    <p class="registration-note">Preview form. Your entry is saved only on this device.</p>
+    <form class="registration-form" id="registration-form" method="dialog">
+      <label for="attendee-name">Full name</label>
+      <input id="attendee-name" name="name" autocomplete="name" maxlength="140" required>
+      <label for="attendee-email">Email address</label>
+      <input id="attendee-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <button class="action-button" type="submit">Save on this device</button>
+    </form>
+    <div class="assigned" id="assigned" hidden>
+      <p class="label">Registration number</p>
+      <p class="assigned-number" id="assigned-number"></p>
+      <div class="assigned-stage" aria-hidden="true"><svg id="assigned-svg"><path id="assigned-fry"/></svg></div>
+      <p class="assigned-code" id="assigned-code"></p>
+      <p class="registration-status" id="registration-status" role="status"></p>
+    </div>
+  </dialog>
+</body>
+</html>

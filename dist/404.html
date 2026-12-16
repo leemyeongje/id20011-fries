@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="robots" content="noindex">
+  <title>404 Specimen not on file — FRIES 2027</title>
+  <!-- Served for any unknown address, at any depth, so paths resolve from the site root:
+       /<repo>/ on a GitHub Pages project site, / anywhere else. -->
+  <script>document.write('<base href="' + (location.hostname.endsWith(".github.io") ? "/" + location.pathname.split("/")[1] + "/" : "/") + '">');</script>
+  <link rel="stylesheet" href="https://use.typekit.net/ait0aox.css">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./pages.css">
+  <style>
+    /* 404: the specimen tray from the grid study, with one slot left empty.
+       Every fry is at one shared scale; pointing at one replaces it with a seed not yet shown. */
+    .lost main { padding-bottom: 0; }
+    .lost .page-head h1 { max-width: 12ch; }
+    .lost-record { display: grid; gap: .35rem; justify-items: start; }
+    .lost-record p { max-width: 40ch; font-size: 1.125rem; }
+    .lost-path { font-weight: 600; overflow-wrap: anywhere; }
+    .lost-record a { margin-top: .75rem; }
+
+    .tray {
+      display: grid;
+      grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+      gap: var(--gap, 2rem);
+      margin-top: clamp(2rem, 4vw, 3.5rem);
+      padding-bottom: clamp(3rem, 6vw, 5rem);
+    }
+    .tray svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .tray path { fill: var(--ink); }
+    .slot {
+      display: grid;
+      place-content: center;
+      gap: .1rem;
+      aspect-ratio: var(--slot);
+      border: 1px solid var(--ink);
+      text-align: center;
+      line-height: 1.1;
+    }
+    .slot b { font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -.03em; }
+    .slot span { font-size: .6875rem; color: var(--muted); }
+    .tray-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: .7rem clamp(2rem, 4vw, 3rem);
+      border-top: 1px solid var(--rule);
+      font-size: .8125rem;
+      color: var(--muted);
+    }
+    @media (max-width: 40rem) { .tray-foot { flex-direction: column; gap: .2rem; } }
+  </style>
+</head>
+<body class="subpage lost">
+  <header class="topbar" data-shown="true">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./" aria-label="FRIES 2027 home">
+        <img src="./assets/fries-wordmark.png" width="1259" height="542" alt="">
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a class="nav-page" href="./geneva.html">Geneva 2027</a>
+        <a class="nav-page" href="./news.html">News</a>
+        <a class="nav-page" href="./merch.html">Merch</a>
+      </nav>
+      <a class="action-button topbar-action" href="./#pre-registration">Pre-register</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="page-head">
+      <div>
+        <p class="label">Error 404</p>
+        <h1>Specimen not on file.</h1>
+      </div>
+      <div class="lost-record">
+        <p>No page is catalogued at <span class="lost-path" id="lost-path">this address</span>. The specimens below are. Point at one to replace it.</p>
+        <a class="action-button" href="./">Return to the index</a>
+      </div>
+    </div>
+
+    <div class="tray" id="tray" aria-hidden="true"></div>
+    <p class="tray-foot">
+      <span id="tray-count">Specimens on file</span>
+      <span>All specimens at uniform scale · FRIES SFMI v0.2</span>
+    </p>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <img src="./assets/fries-wordmark.png" width="1259" height="542" alt="FRIES">
+      <p>French Fry Research &amp; International Exchange Symposium<br>July 9–11, 2027 · CICG, Geneva</p>
+    </div>
+  </footer>
+
+  <script src="./morphology.js"></script>
+  <script>
+  (() => {
+    const byId = id => document.getElementById(id);
+    const path = location.pathname + location.search;
+    if (path && path !== "/404.html") byId("lost-path").textContent = path;
+
+    /* Same uniform scale as the grid study: the largest bounds over seeds 1–99999, plus margin. */
+    const maxW = 110.5 * 1.04;
+    const maxH = 35.4 * 1.15;
+    const viewBox = `${(-maxW / 2).toFixed(2)} ${(-maxH / 2).toFixed(2)} ${maxW.toFixed(2)} ${maxH.toFixed(2)}`;
+
+    function shape(seed) {
+      const { outline } = Morphology.silhouette(Morphology.seededSpecimen(seed));
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const [x, y] of outline) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x;
+        if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      return "M" + outline.map(([x, y]) => `${(x - cx).toFixed(2)} ${(y - cy).toFixed(2)}`).join("L") + "Z";
+    }
+
+    // Seed 404 is the one that is missing; it is never drawn.
+    const taken = new Set([404]);
+    function freshSeed() {
+      for (;;) {
+        const seed = 1 + crypto.getRandomValues(new Uint32Array(1))[0] % 99999;
+        if (!taken.has(seed)) { taken.add(seed); return seed; }
+      }
+    }
+
+    const tray = byId("tray");
+    tray.style.setProperty("--slot", `${maxW} / ${maxH}`);
+    let cols = 0;
+    function build() {
+      const width = tray.getBoundingClientRect().width;
+      const next = Math.max(3, Math.min(10, Math.round(width / 220)));
+      if (next === cols) return;
+      cols = next;
+      const gap = Math.round(Math.min(40, Math.max(14, width * .022)));
+      const cellH = (width - gap * (cols - 1)) / cols * maxH / maxW;
+      const rows = Math.max(3, Math.ceil(window.innerHeight * .8 / (cellH + gap)));
+      const missing = cols + Math.floor(cols / 2); // second row, middle
+      tray.style.setProperty("--cols", cols);
+      tray.style.setProperty("--gap", `${gap}px`);
+      tray.innerHTML = Array.from({ length: cols * rows }, (_, i) => i === missing
+        ? `<div class="slot"><b>404</b><span>FRIES-27-00404<br>Not on file</span></div>`
+        : `<svg viewBox="${viewBox}" data-cell><path d="${shape(freshSeed())}"/></svg>`).join("");
+      byId("tray-count").textContent = `${cols * rows - 1} of ${cols * rows} specimens on file`;
+    }
+
+    // Pointing at a fry (mouse or pen) swaps in a specimen not yet shown; a tap does the same on touch.
+    function swap(cell) { cell.firstElementChild.setAttribute("d", shape(freshSeed())); }
+    tray.addEventListener("pointerover", event => {
+      if (event.pointerType === "touch") return;
+      const cell = event.target.closest("svg[data-cell]");
+      if (cell && !cell.contains(event.relatedTarget)) swap(cell);
+    });
+    tray.addEventListener("click", event => {
+      if (event.pointerType !== "touch") return;
+      const cell = event.target.closest("svg[data-cell]");
+      if (cell) swap(cell);
+    });
+
+    new ResizeObserver(build).observe(tray);
+    build();
+  })();
+  </script>
+</body>
+</html>

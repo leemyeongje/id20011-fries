@@ -1,0 +1,57 @@
+/* MERCH: products only. Cut-out photographs on the paper ground, name and price in small type.
+   No rules, frames or captions. */
+
+html:has(.merch-page) { scroll-snap-type: none; }
+a.action-button { display: inline-flex; align-items: center; text-decoration: none; }
+
+.merch-page main { padding-top: calc(var(--bar) + clamp(2rem, 5vw, 4rem)); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.merch-title { font-size: clamp(1.75rem, 3.2vw, 2.6rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem);
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.products li { display: flex; flex-direction: column; }
+.products img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 8%;
+}
+.products h2 { margin-top: .5rem; font-size: .875rem; font-weight: 500; line-height: 1.3; }
+.products p { font-size: .875rem; color: var(--muted); }
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(4rem, 8vw, 7rem);
+}
+.looks img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.looks .look-still-life { grid-column: 1 / -1; }
+
+@media (max-width: 40rem) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .looks { grid-template-columns: 1fr; }
+}
+
+/* Categories: plain text links; the current one is ink, the rest muted. */
+.cats { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin-top: clamp(1rem, 2vw, 1.5rem); }
+.cats a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+.cats a:hover { color: var(--ink); }
+.cats a[aria-current] { color: var(--ink); font-weight: 600; }
+.cats + .products { margin-top: clamp(1rem, 2vw, 1.5rem); }
